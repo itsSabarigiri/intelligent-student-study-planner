@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Study Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">📊 Dashboard</h1>
+    <p class="page-subtitle">Welcome to your study planner, {{ session.username }}!</p>
+    
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card blue">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+                <h3>{{ subject_count }}</h3>
+                <p>Total Subjects</p>
+            </div>
+        </div>
+        
+        <div class="stat-card orange">
+            <div class="stat-icon">⏰</div>
+            <div class="stat-info">
+                <h3>{{ task_count }}</h3>
+                <p>Pending Tasks</p>
+            </div>
+        </div>
+        
+        <div class="stat-card green">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+                <h3>{{ timetable_count }}</h3>
+                <p>Timetable Entries</p>
+            </div>
+        </div>
+        
+        <div class="stat-card purple">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+                <h3>{{ progress_percentage }}%</h3>
+                <p>Overall Progress</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Progress Overview Section -->
+    <div class="dashboard-section">
+        <h2>📈 Progress Overview</h2>
+        <div class="progress-box">
+            <div class="progress-stats">
+                <div class="progress-stat">
+                    <span class="stat-label">Total Tasks:</span>
+                    <span class="stat-value">{{ total_tasks }}</span>
+                </div>
+                <div class="progress-stat">
+                    <span class="stat-label">Completed:</span>
+                    <span class="stat-value completed">{{ completed_tasks }}</span>
+                </div>
+                <div class="progress-stat">
+                    <span class="stat-label">Pending:</span>
+                    <span class="stat-value pending">{{ total_tasks - completed_tasks }}</span>
+                </div>
+            </div>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: {{ progress_percentage }}%"></div>
+            </div>
+            <p class="progress-text">{{ progress_percentage }}% Complete</p>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="dashboard-section">
+        <h2>⚡ Quick Actions</h2>
+        <div class="quick-actions">
+            <a href="{{ url_for('add_subject') }}" class="action-btn">
+                <span class="action-icon">➕</span>
+                <span>Add Subject</span>
+            </a>
+            <a href="{{ url_for('add_timetable') }}" class="action-btn">
+                <span class="action-icon">📝</span>
+                <span>Add Timetable</span>
+            </a>
+            <a href="{{ url_for('add_task') }}" class="action-btn">
+                <span class="action-icon">📋</span>
+                <span>Add Task</span>
+            </a>
+            <a href="{{ url_for('progress') }}" class="action-btn">
+                <span class="action-icon">📊</span>
+                <span>View Progress</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

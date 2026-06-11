@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks - Study Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">📋 Tasks & Exams</h1>
+        <a href="{{ url_for('add_task') }}" class="btn btn-primary">+ Add Task</a>
+    </div>
+    
+    <!-- Pending Tasks Section -->
+    <div class="tasks-section">
+        <h2 class="section-title">⏰ Pending Tasks ({{ pending_tasks|length }})</h2>
+        
+        {% if pending_tasks %}
+        <div class="tasks-list">
+            {% for task in pending_tasks %}
+            <div class="task-card pending">
+                <div class="task-header">
+                    <div class="task-title">
+                        <h3>{{ task.task_name }}</h3>
+                        <span class="task-type {{ task.task_type }}">{{ task.task_type }}</span>
+                    </div>
+                    <div class="task-actions">
+                        <a href="{{ url_for('complete_task', task_id=task.id) }}" 
+                           class="btn btn-success btn-sm">✓ Complete</a>
+                    </div>
+                </div>
+                <div class="task-details">
+                    <div class="task-info">
+                        <span class="info-icon">📚</span>
+                        <span>{{ task.subject_name }}</span>
+                    </div>
+                    <div class="task-info">
+                        <span class="info-icon">📅</span>
+                        <span>Due: {{ task.deadline }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-message">
+            <p>✅ No pending tasks! Great job!</p>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Completed Tasks Section -->
+    <div class="tasks-section">
+        <h2 class="section-title">✅ Completed Tasks ({{ completed_tasks|length }})</h2>
+        
+        {% if completed_tasks %}
+        <div class="tasks-list">
+            {% for task in completed_tasks %}
+            <div class="task-card completed">
+                <div class="task-header">
+                    <div class="task-title">
+                        <h3>{{ task.task_name }}</h3>
+                        <span class="task-type {{ task.task_type }}">{{ task.task_type }}</span>
+                    </div>
+                    <div class="task-actions">
+                        <a href="{{ url_for('pending_task', task_id=task.id) }}" 
+                           class="btn btn-secondary btn-sm">↩ Undo</a>
+                    </div>
+                </div>
+                <div class="task-details">
+                    <div class="task-info">
+                        <span class="info-icon">📚</span>
+                        <span>{{ task.subject_name }}</span>
+                    </div>
+                    <div class="task-info">
+                        <span class="info-icon">📅</span>
+                        <span>Completed: {{ task.deadline }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-message">
+            <p>No completed tasks yet</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

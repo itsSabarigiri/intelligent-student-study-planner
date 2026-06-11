@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Subjects - Study Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">📚 My Subjects</h1>
+        <a href="{{ url_for('add_subject') }}" class="btn btn-primary">+ Add Subject</a>
+    </div>
+    
+    {% if subjects %}
+    <div class="subjects-grid">
+        {% for subject in subjects %}
+        <div class="subject-card">
+            <div class="subject-header">
+                <h3>{{ subject.subject_name }}</h3>
+                <span class="subject-code">{{ subject.subject_code }}</span>
+            </div>
+            <div class="subject-details">
+                <div class="subject-info">
+                    <span class="info-label">Credits:</span>
+                    <span class="info-value">{{ subject.credits }}</span>
+                </div>
+                <div class="subject-info">
+                    <span class="info-label">Added:</span>
+                    <span class="info-value">{{ subject.created_at[:10] }}</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📚</div>
+        <h3>No subjects added yet</h3>
+        <p>Start by adding your subjects to begin planning your studies</p>
+        <a href="{{ url_for('add_subject') }}" class="btn btn-primary">Add Your First Subject</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

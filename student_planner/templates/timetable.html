@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Timetable - Study Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1 class="page-title">📅 Study Timetable</h1>
+        <a href="{{ url_for('add_timetable') }}" class="btn btn-primary">+ Add Schedule</a>
+    </div>
+    
+    {% if timetable_by_day %}
+    <div class="timetable-container">
+        {% for day in days %}
+        <div class="day-section">
+            <h3 class="day-header">{{ day }}</h3>
+            
+            {% if timetable_by_day[day] %}
+            <div class="schedule-list">
+                {% for entry in timetable_by_day[day] %}
+                <div class="schedule-item">
+                    <div class="schedule-time">
+                        <span class="time-badge">{{ entry.start_time }} - {{ entry.end_time }}</span>
+                    </div>
+                    <div class="schedule-details">
+                        <h4>{{ entry.subject_name }}</h4>
+                        <p>{{ entry.topic if entry.topic else 'No topic specified' }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="no-schedule">
+                <p>No classes scheduled</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📅</div>
+        <h3>No timetable entries yet</h3>
+        <p>Create your study schedule to manage your time effectively</p>
+        <a href="{{ url_for('add_timetable') }}" class="btn btn-primary">Create Timetable</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

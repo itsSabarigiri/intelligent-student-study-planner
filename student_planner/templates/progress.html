@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - Study Planner{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title">📊 Progress Tracking</h1>
+    
+    <!-- Overall Progress Section -->
+    <div class="progress-section">
+        <h2>📈 Overall Progress</h2>
+        
+        <div class="progress-summary">
+            <div class="summary-stats">
+                <div class="summary-card">
+                    <div class="summary-number">{{ total_tasks }}</div>
+                    <div class="summary-label">Total Tasks</div>
+                </div>
+                <div class="summary-card success">
+                    <div class="summary-number">{{ completed_tasks }}</div>
+                    <div class="summary-label">Completed</div>
+                </div>
+                <div class="summary-card warning">
+                    <div class="summary-number">{{ pending_tasks }}</div>
+                    <div class="summary-label">Pending</div>
+                </div>
+                <div class="summary-card primary">
+                    <div class="summary-number">{{ completion_percentage }}%</div>
+                    <div class="summary-label">Completion Rate</div>
+                </div>
+            </div>
+            
+            <div class="progress-visual">
+                <h3>Completion Progress</h3>
+                <div class="progress-bar-large">
+                    <div class="progress-fill" style="width: {{ completion_percentage }}%">
+                        <span class="progress-label">{{ completion_percentage }}%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Subject-wise Progress Section -->
+    <div class="progress-section">
+        <h2>📚 Subject-wise Progress</h2>
+        
+        {% if subject_progress %}
+        <div class="subject-progress-list">
+            {% for subject in subject_progress %}
+            {% set subject_percentage = (subject.completed / subject.total * 100) if subject.total > 0 else 0 %}
+            <div class="subject-progress-item">
+                <div class="subject-progress-header">
+                    <h4>{{ subject.subject_name }}</h4>
+                    <span class="progress-ratio">{{ subject.completed }}/{{ subject.total }} tasks</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: {{ subject_percentage }}%"></div>
+                </div>
+                <div class="progress-percentage">{{ "%.1f"|format(subject_percentage) }}%</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-message">
+            <p>No tasks created yet. Start adding tasks to track your progress!</p>
+            <a href="{{ url_for('add_task') }}" class="btn btn-primary">Add Task</a>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Motivational Section -->
+    <div class="progress-section">
+        <div class="motivation-box">
+            {% if completion_percentage >= 80 %}
+            <h3>🌟 Excellent Work!</h3>
+            <p>You're doing amazing! Keep up the great work!</p>
+            {% elif completion_percentage >= 50 %}
+            <h3>💪 Good Progress!</h3>
+            <p>You're halfway there! Keep pushing forward!</p>
+            {% elif completion_percentage >= 20 %}
+            <h3>🚀 Getting Started!</h3>
+            <p>You're making progress! Stay consistent!</p>
+            {% else %}
+            <h3>📝 Let's Begin!</h3>
+            <p>Start completing your tasks to track your progress!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
